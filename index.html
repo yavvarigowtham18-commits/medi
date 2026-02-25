@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow - Medical Store Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-container">
+                    <i class="fas fa-hand-holding-medical"></i>
+                </div>
+                <h1>PharmaDash</h1>
+                <p>Medical Store Admin Portal</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+            </form>
+            <div class="auth-footer">
+                <p>&copy; 2024 PharmaDash v1.0. Pharmacist Login Only.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Layout (Hidden by default) -->
+    <div id="app-layout" class="app-shell hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plus-square"></i>
+                <span>MediFlow</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="medicines">
+                        <i class="fas fa-pills"></i>
+                        <span>Medications</span>
+                    </li>
+                    <li class="nav-item" data-view="customers">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Patients</span>
+                    </li>
+                    <li class="nav-item" data-view="inventory">
+                        <i class="fas fa-archive"></i>
+                        <span>Stock</span>
+                    </li>
+                    <li class="nav-item" data-view="billing">
+                        <i class="fas fa-receipt"></i>
+                        <span>Transactions</span>
+                    </li>
+                    <li class="nav-item" data-view="reports">
+                        <i class="fas fa-analytics"></i>
+                        <span>Insights</span>
+                    </li>
+                    <li class="nav-item" data-view="settings">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>System</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=pharmacist" alt="Admin">
+                    <div class="user-info">
+                        <span class="user-name">Gowtham</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-link">
+                    <i class="fas fa-power-off"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <!-- Search moved to dashboard -->
+                </div>
+                <div class="header-actions">
+                    <div class="notif-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="current-date">October 25, 2024</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-content">
+                <!-- Views will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modal-container" class="modal-wrapper hidden">
+        <div class="modal-content">
+            <!-- Modal content injected by JS -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
